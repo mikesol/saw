@@ -1,10 +1,7 @@
 \version "2.24.0"
-% Piano reduction of "We're Off to See the Wizard" (for Mark Kibble), from
-% Sit Ozfars Wysr. Notes copied from wizard4-3.iily (sopranoXMas, mezzoXMas,
-% altoXMas, tenorExperimentalXMas, bassXMas) so the original source is untouched.
-% The tenor line, written in 3/4 against 4/4 in the choral score, is rebarred
-% into 4/4 here (Completion_heads_engraver splits notes across barlines).
-% Lyrics are dropped. Self-contained: no includes.
+% Two-hand reduction from the soprano, mezzo, alto, experimental tenor and
+% bass XMas parts copied here from wizard4-3.iily. Tenor rebarred in 4/4.
+#(set-global-staff-size 21)
 
 \header {
   title = "We're Off to See the Wizard"
@@ -16,18 +13,20 @@
   tagline = ##f
 }
 
-prefatoryMatterXMas = {
+global = {
   \key d \major
   \accidentalStyle modern-cautionary
+  \time 4/4
   \partial 4
 }
 
 marks = {
   \tempo "Adagio" 4=76
   s4
-  \repeat unfold 19 { s1 }
+  \repeat unfold 4 { s1*4 \break }
+  s1*3
   \mark \markup \italic "rallentando"
-  s1
+  s1 \pageBreak
   \tempo "Maestoso" 4=70
   \repeat unfold 7 { s1 }
   \mark \markup \italic "rallentando"
@@ -41,307 +40,142 @@ marks = {
   s2.
 }
 
-sopranoXMas = \relative c' { 
-  \prefatoryMatterXMas
-  \time 4/4
-  %R1*3 | r2.
+right = {
+  \global
   a4\p\< |
-  fis' e fis g |
-  a\mf d b g |
-  fis a e a |
-  fis\> ( d2 ) r4\! |
-  fis2\mp a4 g |
-  fis2 a |
-  b4\< a b cis |
-  d2\mf a4. r8 |
-  cis4 b2 a4 |
-  b2 a |
-  a4 fis gis4.\> a8 |
-  a2. r4\! |
-  a2\mp\< b4 a |
-  a\> ( fis )  g2 |
-  g4\< g a g |
-  g\> e fis4.\! r8 |
-  fis4\< e fis g |
-  a\mf d b g |
-  fis\> a e a |
-  fis8-_\< e fis g a fis d' c
-  b4\mf fis g d' |
-  cis2 b |
-  a4 g fis e |
-  d2. r4 |
-  b' fis gis e' |
-  d2 cis4 ( b ) |
-  a2\> b |
-  g2 a |
-  fis2\mp a4 g |
-  fis2 a |
-  b4\< a b cis |
-  d2\mf\> a4. r8\! |
-  fis4\< fis fis g |
-  a\mf d b g |
-  fis a e a |
-  fis\> ( d4 ~ d4 ) r\! |
-  a'\mp r b4 a |
-  a e g2 |
-  g4 g a g |
-  g e fis a, |
-  fis'4 e fis g |
-  a d b g |
-  fis a e a |
-  fis4 ( d ~ d ) r4 |
-  e2. \bar "|."
+  <cis' d'~ fis'>4 <b d'~ e'> <cis' d' fis'> <b e' g'> |
+  <d' fis' a'>4\mf <fis' a' d''> <e' g' b'> <d' e' g'> |
+  <d'~ e'~ fis'>4 <d' e' a'> <b~ d' e'> <b cis' a'> |
+  << { fis'4\> ( d'2 ) r4\! } \\ { cis'4 b a g } >> |
+  <a fis'>2\mp <cis' fis' a'>4 <a d' g'> |
+  <b e'~ fis'~>4 <cis' e' fis'> <d'~ e' fis'~ a'~> <c' d'~ fis' a'> |
+  <b d' g' b'>4\< <cis' fis' a'> <d' g' b'> <e' g' cis''> |
+  <cis' fis'~ d''~>4\mf <fis' d''> <a d' a'~> <e'~ a'>8 e'~ |
+  <e' cis''>4 <fis' b'~> <e' b'> <cis' a'> |
+  <d' b'~>4 <cis' b'> <d' a'~> <e' a'> |
+  % 11
+  <cis'~ fis' a'>4 <cis' d' fis'> <b~ d'~ e'~ gis'>4.\> <b d' e' a'>8 |
+  <b d' e'~ a'~>4 <a cis' e'~ a'~> <a cis' e' a'> r4\! |
+  <cis' e' a'>2\mp\< <cis' e' b'>4 <cis' e' a'> |
+  <c' e' fis' a'>4\> ( <a b e' fis'> ) <b d' e' g'>2 |
+  <bes cis' e' g'>4\< <b e' g'> <cis' e' a'> <cis' e' g'> |
+  <b d' g'>4\> <g bes e'> <cis' d' fis'>4.\! r8 |
+  <d' fis'>4\< <d' e'> <b d' fis'> <b d' e' g'> |
+  <cis' e' fis' a'>4\mf <d'~ fis' a' d''> <d' e' g' b'> <b e' g'> |
+  <b~ d'~ fis'>4\> <b d' a'> <b~ cis'~ e'> <b cis' a'> |
+  <a b fis'>8-_\< <b cis' e'> <c' d' fis'> <bes e' g'>
+    <cis' fis' a'> <c' d' fis'> <fis' d''> <ees' g' c''> |
+  % 21
+  % Omit alto B3 on beat 4 (beyond a ninth in either hand).
+  << { \voiceOne b'4_\mf fis' g' d'' }
+     \new Voice { \voiceTwo <d'~ fis'>8 <d' e'> <b~ d'> <b cis'> d' <d' fis'> e' d' } >> |
+  \oneVoice
+  << { cis''2 b' } \\
+     { <b gis'~>8 gis' d'4 <d' e'~>8 <cis' e'> b a } >> |
+  << { a'4 g' fis' e' } \\
+     { <e' g'>8 <d' fis'> <cis' e'> <b d'> <cis' d'~> <d'~ e'> <ais d'~> <cis' d'> } >> |
+  <d'~ fis'>8 <d'~ e'> d'2 fis'8 a'~ |
+  <<
+    { \voiceTwo
+      a'8 gis'4 fis'8~ fis' e' e'~ <e'~ gis'~> |
+      <e'~ gis'>8 <e'~ fis'~> <e'~ fis'> <e'~ a'~>
+      <e'~ a'> <e'~ gis'~> <e'~ gis'> <e'~ fis'~> |
+    }
+    \new Voice { \voiceOne b'4 fis' gis' e'' | d''2 cis''4 ( b' ) | }
+  >>
+  \oneVoice
+  <e'~ fis' a'~>4\> <e'~ a'> <e'~ b'~> <dis'~ e'~ b'> |
+  << { \voiceOne <dis' e' g'~>4 <d' g'> <d' a'~> <cis' e' a'> }
+     \new Voice { \voiceTwo fis8 b4 bes a bes8 } >> |
+  \oneVoice
+  <a d' e' fis'>2\mp <cis' e' fis' a'>4 <b e' g'> |
+  <d' e' fis'~>4 <cis' e' fis'> <c' e' fis' a'~> <bes cis' e' a'> |
+  % 31
+  <d' fis' b'>4\< <cis' fis' a'> <d' g' b'> <b e' g' cis''> |
+  <cis'~ fis' a' d''~>4\mf\> <cis' e' g' d''> <b~ d' fis'~ a'~> <b cis' fis' a'>8 cis'\! |
+  <b d' fis'>4\< <a cis' e' fis'> <dis' fis'> <d' e' g'> |
+  <cis' fis' a'>4\mf <fis' a' d''> <dis' fis' b'> <b d'~ e' g'> |
+  <a cis' d' fis'>4 <b fis' a'> <aes cis' e'> <bes e' a'> |
+  <b d' fis'>4\> ( <b~ d'~> <b d'> ) d'\! |
+  <d' e' fis' a'>4\mp r <d' e' fis' b'> <d' e' fis' a'> |
+  <d' e' fis' a'>4 <cis' d' e' fis'> <c' d' e' g'~> <b dis' fis' g'> |
+  <a e' g'>4 <aes c' d' g'> <des' d' fis' a'> <des' d' e' g'> |
+  <c' d' dis' g'>4 <b cis' d' e'> <b d' fis'> <fis a> |
+  % 41
+  <gis d'~ fis'>4 <g d' e'> <a cis' fis'> <b e' g'> |
+  % Omit alto A3 on beat 2 for the same reason.
+  <cis' e' a'>4 <fis' d''> <d' fis' b'> <b e' g'> |
+  <a d' fis'>4 <b fis' a'> <g cis' e'> <cis' fis' a'> |
+  <b d' fis'>4 ( <g a d'>2 ) r4 |
+  <a cis' e'>2. \bar "|."
 }
 
-mezzoXMas = \relative c' { 
-  \prefatoryMatterXMas
-  %R1*3 | r2.
-  \time 4/4
-  a4 |
-  d2. e4 |
-  fis4 a g e |
-  e2 d4 cis |
-  cis b a g4 |
-  a2 fis'4 d |
-  e2 fis |
-  g4 fis g g |
-  fis2 d4 e ~ ( |
-  e4 fis ) e4 cis |
-  d4 ( cis ) d ( e ) |
-  fis4 d e2 |
-  e2. r4 |
-  e2 e4 e |
-  fis4 ( b, ) d2 |
-  e4 e e e |
-  d bes d4. r8 |
-  d4 d d e |
-  fis a g e |
-  d2 cis2 |
-  b8-_ cis d e fis d fis g |
-  fis8 e d cis g' fis e d |
-  gis4 d e b' |
-  g8 fis e d cis e ais, cis |
-  fis e d cis d b fis' a ~ |
-  a8 gis4 fis e4 gis8 ~ |
-  gis8 fis4 a ( gis ) fis8 ~ ( |
-  fis4 e2 ) dis4 ~ |
-  dis4 d2 cis4 |
-  d2 fis4 e |
-  d4 cis fis4 e |
-  fis2 g4 e |
-  a4 ( g ) fis4. r8 |
-  d4 e dis e |
-  fis a fis e |
-  cis4 fis cis4 e |
-  d ( b4 ~ b ) r |
-  fis'4 r fis4 e |
-  e d4 d4 dis |
-  e4 c fis e |
-  dis cis d a |
-  d2 cis4 e |
-  e fis ~ fis e |
-  d fis cis fis |
-  d ( a ~ a ) r4 |
-  cis2. \bar "|."
-}
-
-altoXMas = \relative c' { 
-  \prefatoryMatterXMas
-  %R1*3 | r2.
-  \time 4/4
-  
-  a4 |
-  cis4 b cis b |
-  d fis e d |
-  d2 b |
-  a4 g fis e4 |
-  fis2 cis'4 a |
-  b4 cis e c |
-  b4 cis d e |
-  cis4 ( b ) a4. r8 |
-  a2 gis4 e |
-  gis4 ( a ) fis ( gis ) |
-  cis2 b2 |
-  b4 ( a ~ a ) r |
-  cis2 cis4 cis |
-  c ( a ) b2 |
-  bes4 b cis cis |
-  b4 g4 cis4. r8 |
-  gis4 gis a d |
-  e4 fis e b |
-  b2 b |
-  a8-_ b c bes cis c b ees |
-  d4 b d b |
-  b8 a gis fis d' cis b a |
-  e'8 d cis b ais g fis e |
-  ais2 ( b4 ) r |
-  gis4 a b cis |
-  b4 ( a ) b2 |
-  cis8 b a g b a g fis ~ |
-  fis b4 bes a bes8 |
-  a2 cis4 b |
-  gis4 g c bes |
-  d4 cis d b |
-  cis2 b4. r8 |
-  gis4 cis a d |
-  cis fis dis b |
-  a4 b aes bes |
-  b4 ( fis4 ~ fis ) r |
-  e'4 r d4 d |
-  d cis c b |
-  a4 aes des des |
-  c b b fis |
-  gis g a b |
-  cis a d b |
-  a4 b g cis |
-  b ( g4 ~ g ) r4 |
-  a2. \bar "|."
-}
-
-tenorExperimentalXMas = {
-  
-  %
-  
-  \prefatoryMatterXMas
-  %R1*3  r2.
-   
-  r4 
-  r2. r2. r2. r2. 
-\transpose a e \relative c' {  r2
-  d4\mp
-  g2 d4
-  b2 c4
-  d4 g2 ~ g4 r d4
-  e4 d c
-  b c a
-  g2. ~ g4 r4 g4
-  g2 g4
-  g'2 g4
-  fis4 fis fis
-  e2 e4
-  a4 a a
-  a2 fis4
-  d2. ~ d4 r4 d
-  e e e
-  e e fis
-  g2 d4
-  b2 d4
-  c4 c b
-  a2 c4
-  b2 a4
-  g2 g4
-  g2 g4
-  g'2 g4
-  fis2 fis4
-  e2 e4
-  a2. ~ a2. ~ a2. ~ a4 r g4
-  a4 a a
-  a a a
-  a2 fis4
-  d2 r4
-  c'4 b a
-  g fis e
-  d2 r4
-  d2.
-  g2 d4
-  b2 c4
-  d4 g2 ~ g4 r a4
-  b b b
-  a b a
-  g2. ~
-  g2 r4
-  \repeat unfold 6 { r2. }  r2 \bar "."
-}
-}
-
-bassXMas = \relative c' { 
-  \prefatoryMatterXMas
-  
-  \time 4/4
-  %R1*3 | R1 |
-  r4
-  r2 a4\mp\< g |
-  fis2\mf g |
-  a a, |
-  d1\> |
-  d2\mp d4 b4 |
-  e4 a,4 d2 |
-  g,2\< a |
-  d2.\mf cis4 |
-  b1 |
-  e2 a,4 fis |
-  b2 e4\> e, |
-  a2 cis4 e |
-  a2.\> g4 |
-  fis2\mp e4 cis |
-  a2. ais4 |
-  b4\< cis d\> cis |
-  b2\mp a4 g |
+left = {
+  \clef bass
+  \global
+  r4 |
+  r2 a4 g |
   fis2 g |
-  a2 a |
-  d4\< a8 g a bes e a, |
-  g4\mf a b g |
-  gis4 a b gis |
-  a2 ais |
-  b4 b fis'8 e d b |
-  e1 |
-  b4 cis d e |
-  a2\> e4 ( fis ) |
-  a,2. g4 |
-  fis2\mp b |
-  e4 a, d2 |
-  g,2 a |
-  ais2\< b4\> a8 [ g ] |
-  fis2\! c'4 b |
-  g2 b4 e |
-  bes4 g a2 |
-  a2 a4 g |
-  fis4 r d'4 c' |
-  ais b gis a |
-  f bes, e b' |
-  ais gis g dis |
-  b2 a4 g |
-  fis2 g |
-  a2 a |
+  a2 a, |
+  <d~ a>4 <d~ g> <d~ fis>4 <d e d'~> |
+  <d~ fis~ d'>4 <d fis> <d fis> <b, fis> |
+  <e g>4 <a, a> d2 |
+  g,2 <a,~ a>4 <a, b> |
+  <d~ a>4 <d~ g b> <d fis> <cis~ g~ a>8 <cis g> |
+  <b,~ e a~>4 <b,~ d~ a> <b,~ d~ gis> <b, d e> |
+  <d e~ gis>4 <e a> <a, d fis> <fis, d gis> |
+  % 11
+  <b,~ d>4 <b, d> e e, |
+  a,2 cis4 <e cis'> |
+  <a b>2 <a b>4 g |
+  fis2 e4 cis |
+  a,4~ <a, a>2 <ais, a>4 |
+  <b, a>4 cis <d a> <cis b> |
+  <b,~ gis~ b>4 <b, gis b> <a, a> g, |
+  fis,2 g,4~ <g, a> |
+  <a, fis>2 <a,~ a>4 <a, g> |
+  <d g>4 <a, fis~>8 <g, fis> <a, e~> <bes, e~> <e b> <a, e> |
+  % 21
+  <g, g>4 <a, fis~> <b, fis> <g, e> |
+  <gis,~ d~>8 <gis, d~ a> <a,~ d~ gis>8 <a, d fis> <b, d>4 <gis, d> |
+  <a,~ d>4 <a, d> <ais,~ ais>8 <ais,~ g> <ais,~ fis> <ais, e> |
+  <b, ais~>4 <b, ais cis'~> <fis b~ cis'>8 <e b cis'~> <d cis'~> <b, cis'> |
+  <e~ gis b~>4 <e~ a b> <e~ b> <e cis'> |
+  <b, b>4 <cis a> <d b~> <e b> |
+  <a~ cis'>8 <a~ b> a~ <g a> <e~ b> <e a> <fis~ g> fis |
+  a,2. g,4 |
+  fis,2 b, |
+  <e gis>4 <a, g> d2 |
+  % 31
+  <g, a>2 a, |
+  ais,2 b,4 a,8 g, |
+  <fis,~ gis>4 fis, <c a> b, |
+  <g, a>2 <b, a>4 e |
+  bes,4 <g, a> <a, fis>2 |
+  <a,~ g>4 <a, fis~ a> <a, fis> g, |
+  fis,4 r d c' |
+  ais4 b gis a |
+  f4 bes, e b |
+  ais4 gis g dis |
+  % 41
+  b,2 a,4 g, |
+  fis,2 g, |
+  a,2 a, |
   d2. r4 |
-  fis2.  \bar "|."
+  fis2. \bar "|."
 }
 
+\paper {
+  ragged-last-bottom = ##f
+}
 
 \score {
   \new PianoStaff \with { instrumentName = "Piano" } <<
-    \new Staff = "rh" \with {
-      \consists "Merge_rests_engraver"
-    } <<
-      \numericTimeSignature
-      \new Voice { \voiceOne \sopranoXMas }
-      \new Voice { \voiceThree \mezzoXMas }
-      \new Voice { \voiceTwo \altoXMas }
-      \new Voice { \marks }
-    >>
-    \new Staff = "lh" \with {
-      \consists "Merge_rests_engraver"
-    } <<
-      \numericTimeSignature
-      \clef bass
-      \new Voice \with {
-        \remove "Note_heads_engraver"
-        \consists "Completion_heads_engraver"
-        \remove "Rest_engraver"
-        \consists "Completion_rest_engraver"
-      } { \voiceOne \time 4/4 \tenorExperimentalXMas }
-      \new Voice { \voiceTwo \bassXMas }
-    >>
+    \new Staff = "rh" << \numericTimeSignature \right \marks >>
+    \new Staff = "lh" { \numericTimeSignature \left }
   >>
   \layout {
     \context { \Score \override RehearsalMark.self-alignment-X = #LEFT }
   }
-}
-
-\score {
-  \unfoldRepeats \new PianoStaff <<
-    \new Staff << \sopranoXMas \\ \mezzoXMas \\ \altoXMas \\ \marks >>
-    \new Staff << \tenorExperimentalXMas \\ \bassXMas >>
-  >>
   \midi { }
 }
