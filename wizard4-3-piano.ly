@@ -45,24 +45,24 @@ right = {
   a4\p\< |
   <cis' d'~ fis'>4 <b d'~ e'> <cis' d' fis'> <b e' g'> |
   <d' fis' a'>4\mf <fis' a' d''> <e' g' b'> <d' e' g'> |
-  <d'~ e'~ fis'>4 <d' e' a'> <b~ d' e'> <b cis' a'> |
+  << { fis'4 a' <d' e'> <cis' a'> } \\ { <d' e'>2 b } >> |
   << { fis'4\> ( d'2 ) r4\! } \\ { cis'4 b a g } >> |
   <a fis'>2\mp <cis' fis' a'>4 <a d' g'> |
-  <b e'~ fis'~>4 <cis' e' fis'> <d'~ e' fis'~ a'~> <c' d'~ fis' a'> |
+  << { \voiceTwo b4 cis' <d'~ e'> <c' d'~> } \new Voice { \voiceOne <e' fis'>2 <fis' a'> } >> \oneVoice |
   <b d' g' b'>4\< <cis' fis' a'> <d' g' b'> <e' g' cis''> |
-  <cis' fis'~ d''~>4\mf <fis' d''> <a d' a'~> <e'~ a'>8 e'~ |
-  <e' cis''>4 <fis' b'~> <e' b'> <cis' a'> |
-  <d' b'~>4 <cis' b'> <d' a'~> <e' a'> |
+  << { \voiceTwo cis'4_\mf s <a d'> e'4~ | e'4 fis' e' cis' }
+     \new Voice { \voiceOne <fis' d''>2 a'4. s8 | cis''4 b'2 a'4 } >> \oneVoice |
+  << { b'2 a' } \\ { d'4 cis' d' e' } >> |
   % 11
-  <cis'~ fis' a'>4 <cis' d' fis'> <b~ d'~ e'~ gis'>4.\> <b d' e' a'>8 |
-  <b d' e'~ a'~>4 <a cis' e'~ a'~> <a cis' e' a'> r4\! |
+  << { \voiceOne <fis' a'>4 <d' fis'> gis'4._\> a'8 } \new Voice { \voiceTwo cis'2 <b d' e'> } >> \oneVoice |
+  << { <e' a'>2. } \\ { <b d'>4 <a cis'> <a cis'> } >> r4\! |
   <cis' e' a'>2\mp\< <cis' e' b'>4 <cis' e' a'> |
   <c' e' fis' a'>4\> ( <a b e' fis'> ) <b d' e' g'>2 |
   <bes cis' e' g'>4\< <b e' g'> <cis' e' a'> <cis' e' g'> |
   <b d' g'>4\> <g bes e'> <cis' d' fis'>4.\! r8 |
   <d' fis'>4\< <d' e'> <b d' fis'> <b d' e' g'> |
   <cis' e' fis' a'>4\mf <d'~ fis' a' d''> <d' e' g' b'> <b e' g'> |
-  <b~ d'~ fis'>4\> <b d' a'> <b~ cis'~ e'> <b cis' a'> |
+  << { \voiceOne fis'4_\> a' e' a' } \new Voice { \voiceTwo <b d'>2 <b cis'> } >> \oneVoice |
   <a b fis'>8-_\< <b cis' e'> <c' d' fis'> <bes e' g'>
     <cis' fis' a'> <c' d' fis'> <fis' d''> <ees' g' c''> |
   % 21
@@ -73,20 +73,20 @@ right = {
   << { cis''2 b' } \\
      { <b gis'~>8 gis' d'4 <d' e'~>8 <cis' e'> b a } >> |
   << { a'4 g' fis' e' } \\
-     { <e' g'>8 <d' fis'> <cis' e'> <b d'> <cis' d'~> <d'~ e'> <ais d'~> <cis' d'> } >> |
-  <d'~ fis'>8 <d'~ e'> d'2 fis'8 a'~ |
+     { <e' g'>8 <d' fis'> <cis' e'> <b d'> cis' e' ais cis' } \\ { s2 d'2 } >> |
+  << { fis'8 e' s2 } \\ { d'2. } >> fis'8 a'~ |
   <<
     { \voiceTwo
-      a'8 gis'4 fis'8~ fis' e' e'~ <e'~ gis'~> |
-      <e'~ gis'>8 <e'~ fis'~> <e'~ fis'> <e'~ a'~>
-      <e'~ a'> <e'~ gis'~> <e'~ gis'> <e'~ fis'~> |
+      a'8 gis'4 fis'8~ fis' e' e'4~ |
+      e'1~ | e'2.~\> <dis'~ e'~>4 |
+      \voiceThree <dis' e'>4 d' d' <cis' e'> |
     }
-    \new Voice { \voiceOne b'4 fis' gis' e'' | d''2 cis''4 ( b' ) | }
+    \new Voice { \voiceThree s2.. gis'8~ |
+      gis'8 fis'4 a' gis' fis'8~ | fis'4 s2. |
+    }
+    \new Voice { \voiceOne b'4 fis' gis' e'' | d''2 cis''4 ( b' ) | a'2 b' | g'2 a' | }
+    \new Voice { \voiceTwo s1*3 | fis8 b4 bes a bes8 }
   >>
-  \oneVoice
-  <e'~ fis' a'~>4\> <e'~ a'> <e'~ b'~> <dis'~ e'~ b'> |
-  << { \voiceOne <dis' e' g'~>4 <d' g'> <d' a'~> <cis' e' a'> }
-     \new Voice { \voiceTwo fis8 b4 bes a bes8 } >> |
   \oneVoice
   <a d' e' fis'>2\mp <cis' e' fis' a'>4 <b e' g'> |
   <d' e' fis'~>4 <cis' e' fis'> <c' e' fis' a'~> <bes cis' e' a'> |
@@ -117,32 +117,34 @@ left = {
   r2 a4 g |
   fis2 g |
   a2 a, |
-  <d~ a>4 <d~ g> <d~ fis>4 <d e d'~> |
-  <d~ fis~ d'>4 <d fis> <d fis> <b, fis> |
+  << { \voiceOne a4 g fis <e d'~> | d'4 s }
+     \new Voice { \voiceTwo d1 | <d fis>2 } >> \oneVoice <d fis>4 <b, fis> |
   <e g>4 <a, a> d2 |
   g,2 <a,~ a>4 <a, b> |
-  <d~ a>4 <d~ g b> <d fis> <cis~ g~ a>8 <cis g> |
-  <b,~ e a~>4 <b,~ d~ a> <b,~ d~ gis> <b, d e> |
+  << { a4 <g b> fis } \\ { d2. } >> <cis~ g~ a>8 <cis g> |
+  << { a2 gis4 e } \\ { b,1 } \\ { \voiceFour e4 d2. } >> |
   <d e~ gis>4 <e a> <a, d fis> <fis, d gis> |
   % 11
-  <b,~ d>4 <b, d> e e, |
+  << { d4 d } \\ { b,2 } >> e4 e, |
   a,2 cis4 <e cis'> |
   <a b>2 <a b>4 g |
   fis2 e4 cis |
   a,4~ <a, a>2 <ais, a>4 |
   <b, a>4 cis <d a> <cis b> |
-  <b,~ gis~ b>4 <b, gis b> <a, a> g, |
+  << { b4 b } \\ { <b, gis>2 } >> <a, a>4 g, |
   fis,2 g,4~ <g, a> |
   <a, fis>2 <a,~ a>4 <a, g> |
   <d g>4 <a, fis~>8 <g, fis> <a, e~> <bes, e~> <e b> <a, e> |
   % 21
-  <g, g>4 <a, fis~> <b, fis> <g, e> |
-  <gis,~ d~>8 <gis, d~ a> <a,~ d~ gis>8 <a, d fis> <b, d>4 <gis, d> |
-  <a,~ d>4 <a, d> <ais,~ ais>8 <ais,~ g> <ais,~ fis> <ais, e> |
-  <b, ais~>4 <b, ais cis'~> <fis b~ cis'>8 <e b cis'~> <d cis'~> <b, cis'> |
-  <e~ gis b~>4 <e~ a b> <e~ b> <e cis'> |
+  <g, g>4 << { fis2 } \\ { a,4 b, } >> <g, e>4 |
+  << { d2 } \\ { gis,4 a, } \\ { s8 a gis fis } >> <b, d>4 <gis, d> |
+  << { d4 d ais8 g fis e } \\ { a,2 ais, } >> |
+  << { s4 cis'4~ cis'8 cis'4. } \\
+     { b,4 b, fis8 e d b, } \\
+     { \voiceFour ais2 b4 s } >> |
+  << { <gis b~>4 <a b> b cis' } \\ { e1 } >> |
   <b, b>4 <cis a> <d b~> <e b> |
-  <a~ cis'>8 <a~ b> a~ <g a> <e~ b> <e a> <fis~ g> fis |
+  << { cis'8 b r g b a g r } \\ { a2 e4 fis } >> |
   a,2. g,4 |
   fis,2 b, |
   <e gis>4 <a, g> d2 |
